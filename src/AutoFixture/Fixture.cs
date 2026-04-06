@@ -231,6 +231,12 @@ public class Fixture : IFixture, IEnumerable<ISpecimenBuilder>
 
     /// <inheritdoc />
     /// <summary>
+    /// Gets or sets if the customizations should be applied to a builder.
+    /// </summary>
+    public bool RetainCustomizationOnBuild { get; set; }
+
+    /// <inheritdoc />
+    /// <summary>
     /// Gets or sets a number that controls how many objects are created when a
     /// <see cref="Fixture"/> creates more than one anonymous objects.
     /// </summary>
@@ -248,7 +254,9 @@ public class Fixture : IFixture, IEnumerable<ISpecimenBuilder>
         Justification = "This method is required to be generic by design, so there is no way to refactor it.")]
     public ICustomizationComposer<T> Build<T>()
     {
-        var g = _graph.ReplaceNodes(
+        var g = RetainCustomizationOnBuild
+            ? _graph
+            : _graph.ReplaceNodes(
             with: n => new CompositeSpecimenBuilder(
                 SpecimenBuilderNodeFactory.CreateComposer<T>().WithAutoProperties(EnableAutoProperties),
                 n),

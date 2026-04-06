@@ -6923,4 +6923,26 @@ public class FixtureTest
         Assert.NotEqual(result1, result2);
         Assert.NotEqual(result1, result3);
     }
+
+    [Fact]
+    public void ShouldUseCustomizationsAfterBuild()
+    {
+        // Arrange
+        var sut = new Fixture();
+        var test = (IFixture)sut;
+        test.RetainCustomizationOnBuild = true;
+        sut.Customize<SomeRandomRecord>(x => x.With(x => x.Id, Guid.Parse("A7CD2154-DCEC-45B0-BC92-974A73961C74")));
+
+        // Act
+        var expected = sut.Create<SomeRandomRecord>();
+        var result = sut.Build<SomeRandomRecord>().Create();
+
+        // Assert
+        Assert.Equal(expected.Id, result.Id);
+    }
+
+    public class SomeRandomRecord
+    {
+        public Guid Id { get; set; }
+    }
 }

@@ -40,6 +40,11 @@ public interface IFixture : ISpecimenBuilder
     bool OmitAutoProperties { get; set; }
 
     /// <summary>
+    /// Gets or sets if the customizations should be applied to a builder.
+    /// </summary>
+    bool RetainCustomizationOnBuild { get; set; }
+
+    /// <summary>
     /// Gets or sets a number that controls how many objects are created when a
     /// <see cref="Fixture"/> creates more than one anonymous objects.
     /// </summary>
